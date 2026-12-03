@@ -1,0 +1,36 @@
+# DealSense — what matters to you. Edit freely; scoring uses it from Phase 4.
+# EXAMPLE persona: orders food delivery daily, shops on Amazon, buys groceries weekly.
+
+# Spending categories, most important first (weights 1–5).
+categories:
+  food_delivery: 5      # Uber Eats, used daily: the biggest category
+  groceries: 5          # local grocery stores
+  online_shopping: 4    # Amazon
+  dining: 4
+  gas: 3
+  streaming: 3
+  drugstores: 2
+  travel: 2
+  utilities: 2
+  entertainment: 2
+
+# Stores you actually use. A deal at one of these gets a big score boost.
+favorite_merchants:        # EXAMPLE
+  - name: Uber Eats
+    frequency: daily       # top boost: any Uber Eats / Uber One deal ranks first
+    keywords: [uber eats, ubereats, uber one]
+  - name: Amazon
+    frequency: often
+    keywords: [amazon]
+  - name: local grocery stores
+    frequency: weekly
+    keywords: [grocery, groceries, supermarket]
+
+# Deals to never show.
+ignore:
+  - credit card applications and pre-approvals
+  - refer-a-friend bonuses
+  - loans, auto financing, balance transfers
+
+# Ignore deals worth less than this (estimated $ value at typical spend).
+min_value_usd: 2
