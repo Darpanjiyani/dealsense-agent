@@ -1,0 +1,357 @@
+{
+  "run": "EXAMPLE fixture: real public promo shapes, fake email thread IDs, no personal data",
+  "deals": [
+    {
+      "issuer": "PayPal",
+      "card": "paypal_any",
+      "merchant": "Any store with PayPal checkout",
+      "offer": "Save the offer in the PayPal app, then spend $20+ with PayPal within 14 days: get 1,000 points ($10)",
+      "kind": "deal",
+      "value_type": "fixed_reward",
+      "value": 10,
+      "max_reward_usd": 10,
+      "min_spend_usd": 20,
+      "expires": "2026-12-17",
+      "activation_required": true,
+      "action": "PayPal app > Offers > save the 1,000-point offer, then pay one $20+ Uber Eats order with PayPal",
+      "category": "any",
+      "relevance": "Uber Eats takes PayPal, so one normal order earns $10",
+      "sources": [
+        {
+          "type": "email",
+          "thread_id": "example-thread-01",
+          "received": "2026-11-11"
+        }
+      ],
+      "scope": "any",
+      "fits": [
+        "uber eats"
+      ]
+    },
+    {
+      "issuer": "PayPal",
+      "card": "paypal_pay_in_4",
+      "merchant": "Eligible Pay in 4 purchases",
+      "offer": "25% back (max $25) when you pay with Pay in 4. Must save offer.",
+      "kind": "deal",
+      "value_type": "percent_back",
+      "value": 25,
+      "max_reward_usd": 25,
+      "min_spend_usd": 10,
+      "expires": "2026-12-06",
+      "activation_required": true,
+      "action": "Save offer in PayPal app; use Pay in 4 on a planned ~$100 purchase. Pay in 4 is a short loan with a soft credit check.",
+      "category": "online_shopping",
+      "relevance": "Only worth it for a purchase you were already making",
+      "sources": [
+        {
+          "type": "email",
+          "thread_id": "example-thread-02",
+          "received": "2026-11-30"
+        }
+      ],
+      "scope": "any",
+      "friction": "high"
+    },
+    {
+      "issuer": "PayPal",
+      "card": "paypal_pay_in_4",
+      "merchant": "Eligible Pay in 4 purchases",
+      "offer": "Black Friday: 25% back (max $25) with Pay in 4",
+      "kind": "deal",
+      "value_type": "percent_back",
+      "value": 25,
+      "max_reward_usd": 25,
+      "min_spend_usd": 10,
+      "expires": null,
+      "activation_required": true,
+      "action": "Same campaign as the Cyber Monday email",
+      "category": "online_shopping",
+      "sources": [
+        {
+          "type": "email",
+          "thread_id": "example-thread-03",
+          "received": "2026-11-27"
+        },
+        {
+          "type": "email",
+          "thread_id": "example-thread-04",
+          "received": "2026-11-23"
+        }
+      ],
+      "scope": "any",
+      "friction": "high"
+    },
+    {
+      "issuer": "PayPal",
+      "card": "paypal_any",
+      "merchant": "AliExpress",
+      "offer": "$20 off $139+ or $35 off $259+ when paying with PayPal",
+      "kind": "deal",
+      "value_type": "discount",
+      "value": 35,
+      "max_reward_usd": 35,
+      "min_spend_usd": 139,
+      "expires": "2026-12-03",
+      "activation_required": false,
+      "action": "Only if you already planned an AliExpress order",
+      "category": "online_shopping",
+      "sources": [
+        {
+          "type": "email",
+          "thread_id": "example-thread-02",
+          "received": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "issuer": "PayPal",
+      "card": "paypal_any",
+      "merchant": "Samsung.com",
+      "offer": "$100 off $1,000+ with code PAYPAL100",
+      "kind": "deal",
+      "value_type": "discount",
+      "value": 100,
+      "max_reward_usd": 100,
+      "min_spend_usd": 1000,
+      "expires": "2026-11-30",
+      "activation_required": false,
+      "action": "n/a (expired)",
+      "category": "electronics",
+      "sources": [
+        {
+          "type": "email",
+          "thread_id": "example-thread-02",
+          "received": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "issuer": "PayPal",
+      "card": "paypal_any",
+      "merchant": "SHEIN",
+      "offer": "10% off (max $10) on $75+",
+      "kind": "deal",
+      "value_type": "discount",
+      "value": 10,
+      "max_reward_usd": 10,
+      "min_spend_usd": 75,
+      "expires": "2026-11-30",
+      "activation_required": false,
+      "action": "n/a (expired)",
+      "category": "apparel",
+      "sources": [
+        {
+          "type": "email",
+          "thread_id": "example-thread-02",
+          "received": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "issuer": "Chase",
+      "card": "chase_freedom_unlimited",
+      "merchant": "DoorDash (DashPass)",
+      "offer": "Complimentary DashPass for 6 months ($60 value) + one $10 DoorDash promo every quarter for grocery/retail stores",
+      "kind": "perk",
+      "value_type": "perk",
+      "value": 60,
+      "max_reward_usd": 60,
+      "min_spend_usd": null,
+      "expires": null,
+      "activation_required": true,
+      "action": "Activate DashPass in the DoorDash app with your Freedom Unlimited; use the $10 quarterly promo on groceries (e.g. ALDI, Kroger)",
+      "category": "food_delivery",
+      "relevance": "Free $10/quarter for groceries, and $0 delivery fees if you ever compare DoorDash with Uber Eats",
+      "sources": [
+        {
+          "type": "email",
+          "thread_id": "example-thread-05",
+          "received": "2026-11-13"
+        }
+      ],
+      "est_value_usd": 10,
+      "friction": "medium",
+      "fits": [
+        "grocery"
+      ]
+    },
+    {
+      "issuer": "Chase",
+      "card": "chase_freedom_unlimited",
+      "merchant": "DoorDash or Apple gift cards (points)",
+      "offer": "10% off DoorDash or Apple gift cards when redeemed with Freedom Unlimited points (limited time, no end date given)",
+      "kind": "deal",
+      "value_type": "points_discount",
+      "value": 10,
+      "max_reward_usd": null,
+      "min_spend_usd": null,
+      "expires": null,
+      "activation_required": false,
+      "action": "Chase app > Ultimate Rewards > Gift cards. Better value than 1:1 cash back if you'd buy those anyway",
+      "category": "points_redemption",
+      "sources": [
+        {
+          "type": "email",
+          "thread_id": "example-thread-06",
+          "received": "2026-11-25"
+        },
+        {
+          "type": "email",
+          "thread_id": "example-thread-07",
+          "received": "2026-11-19"
+        }
+      ],
+      "scope": "merchant"
+    },
+    {
+      "issuer": "Chase",
+      "card": "chase_debit",
+      "merchant": "Chase Offers (in app)",
+      "offer": "New Chase Offers added (holiday: electronics, fashion, apparel). Merchant list is only in the app.",
+      "kind": "activation_reminder",
+      "value_type": "none",
+      "value": null,
+      "max_reward_usd": null,
+      "min_spend_usd": null,
+      "expires": null,
+      "activation_required": true,
+      "action": "Chase app > your debit card > Chase Offers > activate any you might use (look for Uber Eats / Amazon / grocery)",
+      "category": "any",
+      "sources": [
+        {
+          "type": "email",
+          "thread_id": "example-thread-08",
+          "received": "2026-11-22"
+        },
+        {
+          "type": "email",
+          "thread_id": "example-thread-09",
+          "received": "2026-11-06"
+        }
+      ],
+      "scope": "any"
+    },
+    {
+      "issuer": "Chase",
+      "card": "chase_freedom_unlimited",
+      "merchant": "Lyft",
+      "offer": "2% total cash back on Lyft rides through 2027-09-30",
+      "kind": "perk",
+      "value_type": "percent_back",
+      "value": 2,
+      "max_reward_usd": null,
+      "min_spend_usd": null,
+      "expires": "2027-09-30",
+      "activation_required": false,
+      "action": "Pay Lyft with Freedom Unlimited",
+      "category": "rideshare",
+      "sources": [
+        {
+          "type": "email",
+          "thread_id": "example-thread-07",
+          "received": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "issuer": "PayPal",
+      "card": "paypal_any",
+      "merchant": "PayPal app store offers",
+      "offer": "Cash back via PayPal app: L.L. Bean 6%, Journeys 6%, Kerastase 5%, Bloomingdale's 4%, Fenty 4%, Vitamix 15%, Expedia 6%, Hotels.com 6%",
+      "kind": "deal",
+      "value_type": "percent_back",
+      "value": null,
+      "max_reward_usd": null,
+      "min_spend_usd": null,
+      "expires": null,
+      "activation_required": true,
+      "action": "Save the offer in PayPal app before buying",
+      "category": "online_shopping",
+      "relevance": "None of your usual stores",
+      "sources": [
+        {
+          "type": "email",
+          "thread_id": "example-thread-02",
+          "received": "2026-11-30"
+        },
+        {
+          "type": "email",
+          "thread_id": "example-thread-10",
+          "received": "2026-11-16"
+        }
+      ]
+    },
+    {
+      "issuer": "Capital One",
+      "card": "discover_it",
+      "merchant": "Discover it application",
+      "offer": "Ad to apply for Discover it Cash Back (you already have it)",
+      "kind": "ignore",
+      "value_type": "none",
+      "value": null,
+      "max_reward_usd": null,
+      "min_spend_usd": null,
+      "expires": null,
+      "activation_required": false,
+      "action": "none. Tip: email says Discover cards now get Capital One Offers; check the app",
+      "category": "card_application",
+      "sources": [
+        {
+          "type": "email",
+          "thread_id": "example-thread-11",
+          "received": "2026-11-26"
+        },
+        {
+          "type": "email",
+          "thread_id": "example-thread-12",
+          "received": "2026-11-12"
+        }
+      ]
+    },
+    {
+      "issuer": "Chase",
+      "card": "chase_freedom_unlimited",
+      "merchant": "J.P. Morgan Self-Directed Investing",
+      "offer": "Up to $1,000 bonus for moving $5k+ into a new investing account",
+      "kind": "ignore",
+      "value_type": "none",
+      "value": null,
+      "max_reward_usd": null,
+      "min_spend_usd": null,
+      "expires": null,
+      "activation_required": false,
+      "action": "none (account-opening offer, not a spending deal)",
+      "category": "account_opening",
+      "sources": [
+        {
+          "type": "email",
+          "thread_id": "example-thread-07",
+          "received": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "issuer": "PayPal",
+      "card": "paypal_any",
+      "merchant": "PayPal general",
+      "offer": "Generic 'rewards are a checkout away' message, no concrete offer",
+      "kind": "ignore",
+      "value_type": "none",
+      "value": null,
+      "max_reward_usd": null,
+      "min_spend_usd": null,
+      "expires": null,
+      "activation_required": false,
+      "action": "none",
+      "category": "none",
+      "sources": [
+        {
+          "type": "email",
+          "thread_id": "example-thread-13",
+          "received": "2026-11-11"
+        }
+      ]
+    }
+  ]
+}

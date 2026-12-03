@@ -1,0 +1,44 @@
+# DealSense — which emails may be read.
+# ONLY messages from allowed promo domains are ever opened.
+# Blocked senders carry alerts, OTP codes, Zelle and payment notices. They are excluded
+# in the Gmail query itself, so they are never fetched.
+# Built from the real promo vs. alert senders these banks use (checked Dec 2026).
+
+allow:                      # marketing / offers streams
+  chase:      [mcmap.chase.com]
+  capitalone: [email.capitalone.com, offer.capitalone.com, communication.capitalone.com]
+  discover:   [card-e.em.discover.com]
+  paypal:     [news.paypal.com]
+
+block:                      # never read, even if they match the allowlist query
+  - noreplyalerts@chase.com                       # Zelle, deposits, account alerts
+  - notification.capitalone.com                   # deposits, Zelle, login/verification
+  - bankcommunication.capitalone.com              # account opening notices
+  - experience.capitalone.com                     # surveys
+  - services.discover.com                         # payments, transaction alerts
+  - service@paypal.com                            # verification codes, receipts
+
+# Subjects to drop even from allowed senders (not spending deals).
+skip_subject_keywords:
+  - pre-approved
+  - you may be approved
+  - check your card eligibility
+  - refer
+  - survey
+  - credit scorecard
+  - CreditWise
+  - selected to apply
+  - share discover
+  - "you've landed an opportunity"   # Capital One bank-account opening bonus
+  - ink business
+  - purchase a car
+  - we'd like to hear from you
+  - important message
+  - package tracking
+  - savings made simple
+  - make your money work harder
+  - café locations
+
+lookback_days_first_run: 30
+lookback_days_daily: 3      # overlap; the Processed label prevents double counting
+processed_label: DealSense/Processed

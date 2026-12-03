@@ -1,0 +1,98 @@
+# DealSense: EXAMPLE wallet and each card's reward rules (edit for your own cards).
+# Verified 2026-12-02 against public sources (NerdWallet, PayPal help pages, card review sites).
+# Rates change: Phase 3 re-checks rotating categories every quarter.
+# Never put card numbers, balances or account IDs in this file.
+
+cards:
+  chase_freedom_unlimited:
+    name: Chase Freedom Unlimited
+    short_name: Freedom Unlimited
+    issuer: Chase
+    type: credit
+    reward_currency: Chase Ultimate Rewards points (1 pt = 1 cent as cash back)
+    base_rate: 1.5
+    categories:
+      dining: 3.0          # restaurants, takeout, eligible delivery
+      drugstores: 3.0
+      chase_travel: 5.0    # only travel booked through Chase Travel
+    activation_required: false
+    email_hint_last4: "1111"   # EXAMPLE: last 4 shown in this card's promo emails
+    card_linked_offers: Chase Offers (activate in Chase app > Offers)
+
+  discover_it:
+    name: Discover it Cash Back
+    short_name: Discover it
+    issuer: Discover
+    type: credit
+    reward_currency: Cashback Bonus
+    base_rate: 1.0
+    rotating:
+      rate: 5.0
+      quarterly_cap_usd: 1500
+      activation_required: true
+      activation_retroactive: false   # activate BEFORE spending
+      excludes: [food_delivery]       # Uber Eats historically does not code as restaurants on Discover
+      quarters:
+        "2026-Q4":
+          dates: 2026-10-01..2026-12-31
+          categories: [entertainment, dining, utilities]
+          source: nerdwallet.com/credit-cards/news/discover-bonus-categories-q4-2026
+          activated: true        # EXAMPLE: set true once you activate; reminders stop
+        "2027-Q1":
+          dates: 2027-01-01..2027-03-31
+          categories: [groceries, home_improvement, department_stores]
+          source: nerdwallet.com Q4 2026 article table (single source; daily run re-verifies until 2 sources agree)
+          verified: false
+          activated: false
+    card_linked_offers: Discover is now part of Capital One. Capital One promo emails say Discover cards get Capital One Offers (check Capital One / Discover app).
+
+  paypal_debit:
+    name: PayPal Debit Mastercard
+    short_name: PayPal Debit
+    issuer: PayPal
+    type: debit
+    reward_currency: PayPal Rewards points
+    base_rate: 0.0
+    monthly_choice:
+      rate: 5.0
+      monthly_cap_usd: 1000
+      choose_from: [groceries, fuel, dining, apparel, rideshare_transit]
+      must_reselect_every_month: true    # selection expires at month end
+      selections:                        # month -> category you picked (PayPal app > Accounts)
+        "2026-12": groceries             # EXAMPLE pick
+      # months not listed fall back to recommended_selection
+      recommended_selection: dining      # Uber Eats daily; Discover covers groceries in Q1 2027
+    card_linked_offers: PayPal app offers (stack with the 5% category)
+
+  chase_debit:
+    name: Chase debit card
+    short_name: Chase debit
+    issuer: Chase
+    type: debit
+    base_rate: 0.0
+    email_hint_last4: "2222"   # EXAMPLE
+    card_linked_offers: Chase Offers can also appear on debit cards
+
+  capital_one_debit:
+    name: Capital One 360 Checking debit card
+    short_name: Capital One debit
+    issuer: Capital One
+    type: debit
+    base_rate: 0.0
+    card_linked_offers: none known for 360 debit
+
+# How specific merchants code on each card (merchant category codes decide rewards).
+merchant_notes:
+  uber_eats:
+    chase_freedom_unlimited: 3%. Chase counts eligible delivery services as dining. Reliable.
+    discover_it: Do NOT count on 5%. Historically Uber Eats has not coded as restaurants on Discover; unconfirmed for Q4 2026.
+    paypal_debit: 5% reported by users when the Restaurants category is selected. Anecdotal; verify on the first order's points. Stacks with PayPal app Uber Eats offers.
+    best: PayPal Debit (Restaurants category selected), fallback Chase Freedom Unlimited.
+  amazon:
+    best: Chase Freedom Unlimited 1.5% (no 5% Amazon quarter on Discover in Q4 2026 or Q1 2027).
+
+# Tie-breaker rules for "which card to use":
+rules:
+  - Prefer credit over debit when rates tie (better fraud protection, no cash leaves your account).
+  - Rotating/monthly 5% only counts if activated/selected AND under the cap.
+  - A merchant-specific offer stacks on top of the card's category rate.

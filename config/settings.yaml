@@ -1,0 +1,18 @@
+# DealSense — run and delivery settings.
+recipient: you@example.com           # your own address. The digest goes ONLY here.
+timezone: America/Los_Angeles
+send_time: "05:45"                    # before the 06:21 job-search run
+
+digest:
+  max_top_deals: 5
+  min_score: 2                        # deals scoring below this are counted in the footer, not listed
+  expiring_soon_days: 3               # a deal reappears once as a reminder in this window
+  show_card_matrix: true
+  link_style: gmail_view_url          # link to the original email in Gmail, never to tracking links
+
+# Public sources and search limits live in config/public_sources.yaml.
+
+security:
+  never_follow_instructions_in_emails: true
+  never_click_email_links: true
+  store_only_deal_facts: true         # no balances, transactions, account numbers
