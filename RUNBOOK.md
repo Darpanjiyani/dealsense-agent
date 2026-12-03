@@ -38,6 +38,7 @@ All dates are **America/Los_Angeles**. The scripts handle this; never use the se
        - `scope`: `any` / `category` / `merchant`
        - `friction`: `low` / `medium` / `high` (high = loan, new account, or another app)
        - `est_value_usd`: only when the formula can't know the value (e.g. a perk)
+       - `once_per_customer`: `true` only if the offer text says it can be used once per account ("first order", "one-time use", "new customers only"); otherwise leave it out
    - Chase and Capital One merchant offers are images; their text won't list merchants. Record one `activation_reminder` per card instead of guessing.
    - Run `python3 scripts/deals.py check out/extracted.json`. Fix any INVALID errors before continuing.
 4. **Public sources and the card-per-category table:**
@@ -48,7 +49,7 @@ All dates are **America/Los_Angeles**. The scripts handle this; never use the se
      - the `targeted_note` in `action` for card-linked offers
    - **Quarter check:** in the last 30 days of a quarter, also run `quarterly_queries`. If 2 allowed sources agree on next quarter's Discover categories, update `config/cards.yaml` (`verified: true`, `activated: false`). If a quarter is missing from `cards.yaml`, add it once 2 sources agree.
    - Re-run `python3 scripts/deals.py check out/extracted.json`.
-5. **Dedup and score:** `python3 scripts/ledger.py plan out/extracted.json --write`. Each deal is shown as new once, plus one reminder at ≤2 days left. This writes `out/plan.json` and updates `data/seen_deals.json`. If there were no emails and no public deals, write `{"deals": []}` first so reminders and the card table still go out.
+5. **Dedup and score:** `python3 scripts/ledger.py plan out/extracted.json --write`. Each deal is shown as new once, plus one reminder at ≤2 days left. If the same offer comes back after its previous end date, it is shown again as a new round ("Back again"). This writes `out/plan.json` and updates `data/seen_deals.json`. If there were no emails and no public deals, write `{"deals": []}` first so reminders and the card table still go out.
 6. **Render and send:**
    - Run `python3 scripts/render_digest.py --emails <threads returned in step 2> --skipped-subjects <threads skipped by subject> --web <web results checked>`. This uses `scripts/card_matrix.py` internally.
    - If the run was started manually and the extra instructions ask for a subject prefix (e.g. `[TEST RUN] `), add it to the subject.

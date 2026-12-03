@@ -6,7 +6,12 @@ A "deal" is one JSON object (see REQUIRED / ENUMS below). The extraction step
 
 Fingerprint = issuer + merchant + offer shape (type, value, cap, min spend).
 Expiry is NOT part of the fingerprint, so a promo re-sent or extended keeps
-the same ID and just updates its expiry; it never reappears as "new".
+the same ID and just updates its expiry. If it comes back AFTER its previous
+end date, ledger.py treats it as a new round and shows it again.
+
+Optional field `once_per_customer: true` = the offer text says it can only be
+used once per account (e.g. "first order", "one-time use"). A repeat round of
+such an offer is still shown, with a "skip if you used it" note.
 
 Usage:
   python3 scripts/deals.py check FILE.json            # validate + merge + print table

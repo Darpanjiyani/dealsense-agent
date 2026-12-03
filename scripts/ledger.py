@@ -5,8 +5,12 @@ Rules (the "no duplicates" contract):
   * A deal is shown as NEW exactly once (first day its fingerprint is seen).
   * It is shown ONE more time as EXPIRING when <=2 days remain and it was first shown >=2 days ago
     (a new deal that already has <=3 days left goes straight to "Expiring soon" instead).
-  * Otherwise it is never shown again. Re-sent / extended promos keep the same fingerprint.
-  * Deals without an end date retire 30 days after last seen.
+  * Re-sent or extended promos keep the same fingerprint and stay quiet while the offer is still running.
+  * REPEAT ROUNDS: if the same offer comes back after its previous end date has passed, it is a fresh
+    chance to use it, so it starts a new round: shown as new again (tagged "Back again") and gets its
+    own expiry reminder. Offers marked `once_per_customer` still show, with a "skip if you used it" note.
+  * Deals without an end date retire 30 days after last seen; dated deals 120 days after they end
+    (kept that long so a returning offer is recognised as "Back again").
 
 Usage:
   python3 scripts/ledger.py plan out/extracted.json [--today YYYY-MM-DD] [--write]
@@ -33,6 +37,7 @@ REMIND_DAYS = 3          # a NEW deal with <= this many days left goes straight 
 REMIND_AT = 2            # one reminder for already-reported deals at <= 2 days left ...
 MIN_GAP = 2              # ... and never within 2 days of first being shown
 RETIRE_UNDATED_DAYS = 30
+RETIRE_DATED_DAYS = 120  # days after expiry before a dated record is dropped
 FREQ_BOOST = {"daily": 2.5, "often": 2.0, "weekly": 1.5}
 FRICTION = {"low": 1.0, "medium": 0.8, "high": 0.5}
 TYPICAL_SPEND = 50  # $ used to value uncapped percent offers
@@ -89,6 +94,12 @@ def score(d: dict, prefs: dict, today: dt.date) -> tuple[float, str]:
     return round(val * rel * ease * urg, 1), "; ".join(why)
 
 
+def is_new_round(rec: dict, today: dt.date) -> bool:
+    """The offer is back after its previous window closed -> usable again."""
+    prev = rec.get("expires")
+    return prev is not None and dt.date.fromisoformat(prev) < today
+
+
 def plan(extracted: list[dict], today: dt.date, prefs: dict, state: dict) -> dict:
     ledger = state.setdefault("deals", {})
     new, expiring, skipped = [], [], {"already_reported": 0, "expired": 0, "ignored": 0}
@@ -104,15 +115,20 @@ def plan(extracted: list[dict], today: dt.date, prefs: dict, state: dict) -> dic
             skipped["expired"] += 1
             continue
         rec = ledger.get(d["id"])
-        if rec is None:
-            ledger[d["id"]] = {
-                "issuer": d["issuer"], "merchant": d["merchant"], "offer": d["offer"],
-                "expires": d.get("expires"), "first_seen": today.isoformat(),
-                "last_seen": today.isoformat(), "reported_new": today.isoformat(),
-                "reminded": None, "deal": d,
-            }
+        if rec is None or is_new_round(rec, today):
+            if rec is None:  # first time ever
+                rec = ledger[d["id"]] = {
+                    "issuer": d["issuer"], "merchant": d["merchant"], "first_seen": today.isoformat(),
+                    "round": 1}
+            else:  # same offer back after its last window ended: a fresh chance to use it
+                rec["round"] = rec.get("round", 1) + 1
+                rec["last_ended"] = rec["expires"]
+                d["repeat"] = {"round": rec["round"], "last_ended": rec["expires"],
+                               "once_per_customer": bool(d.get("once_per_customer"))}
+            rec.update({"offer": d["offer"], "expires": d.get("expires"), "last_seen": today.isoformat(),
+                        "reported_new": today.isoformat(), "reminded": None, "deal": d})
             if left is not None and left <= REMIND_DAYS:
-                ledger[d["id"]]["reminded"] = today.isoformat()  # new + expiring = shown once, in Expiring
+                rec["reminded"] = today.isoformat()  # new + expiring = shown once, in Expiring
                 expiring.append(d)
             else:
                 new.append(d)
@@ -125,15 +141,15 @@ def plan(extracted: list[dict], today: dt.date, prefs: dict, state: dict) -> dic
 
     # Expiry reminders for deals reported on earlier days (their emails are already processed).
     for fid, rec in list(ledger.items()):
-        if fid in seen_today and rec["first_seen"] == today.isoformat():
-            continue
+        if fid in seen_today and rec["reported_new"] == today.isoformat():
+            continue  # reported (new or new round) today
         left = days_left(rec, today)
         gap = (today - dt.date.fromisoformat(rec["reported_new"])).days
         if left is not None and 0 <= left <= REMIND_AT and gap >= MIN_GAP and not rec.get("reminded"):
             rec["reminded"] = today.isoformat()
             expiring.append(rec["deal"])
         # retire old records to keep the ledger small
-        if (left is not None and left < -30) or (
+        if (left is not None and left < -RETIRE_DATED_DAYS) or (
             left is None and (today - dt.date.fromisoformat(rec["last_seen"])).days > RETIRE_UNDATED_DAYS):
             del ledger[fid]
 

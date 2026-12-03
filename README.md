@@ -58,7 +58,7 @@ flowchart LR
 
 ## Engineering highlights
 
-**No duplicates, provably.** Each deal gets a fingerprint: issuer + merchant + offer shape (type, value, cap, minimum spend). Expiry is excluded on purpose, so a promo that's re-sent or extended keeps its ID. A deal appears as *new* exactly once, plus one *expiring* reminder at ≤2 days left, and never within 2 days of first appearing. `selftest.py` checks this across simulated days.
+**No duplicates, provably.** Each deal gets a fingerprint: issuer + merchant + offer shape (type, value, cap, minimum spend). Expiry is excluded on purpose, so a promo that's re-sent or extended while it's still running keeps its ID. A deal appears as *new* exactly once per round, plus one *expiring* reminder at ≤2 days left, and never within 2 days of first appearing. If the same offer comes back *after* its previous end date, that's a fresh chance to use it, so it starts a new round with a 🔁 *Back again* tag. `selftest.py` checks all of this across simulated days.
 
 **A scoring model that knows my habits.**
 `score = estimated $ value × relevance × ease × urgency`. Relevance combines category weights with a boost for favorite stores (×2.5 for something used daily). Stores I don't use and offers that need large minimum spends are scaled down, and anything requiring a loan or a new app counts as higher effort.
