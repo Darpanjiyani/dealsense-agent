@@ -50,6 +50,25 @@ check("day 3 -> exactly one expiry reminder (Pay in 4)", len(p3["expiring"]) == 
 p4 = plan([], d0 + dt.timedelta(days=3), prefs, state)
 check("day 4 -> reminder not repeated", len(p4["expiring"]) == 0)
 
+# Repeat rounds: the same offer re-sent while still running stays quiet, but once its end date
+# has passed and it comes back with a new window, it is shown again ("Back again").
+dated = [d for d in merge(copy.deepcopy(fx)) if d.get("expires") and d["kind"] == "deal"]
+last = max(dated, key=lambda d: d["expires"])
+last_end = dt.date.fromisoformat(last["expires"])
+resent = [dict(copy.deepcopy(last), expires=(last_end + dt.timedelta(days=10)).isoformat())]
+p5 = plan(copy.deepcopy(resent), last_end - dt.timedelta(days=5), prefs, state)
+check("extended while still running -> not shown again", not p5["new"] and not p5["expiring"])
+back = [dict(copy.deepcopy(last), expires=(last_end + dt.timedelta(days=40)).isoformat())]
+p6 = plan(copy.deepcopy(back), last_end + dt.timedelta(days=15), prefs, state)
+check("back after it ended -> shown again as a new round",
+      len(p6["new"]) == 1 and p6["new"][0].get("repeat", {}).get("round") == 2)
+p7 = plan(copy.deepcopy(back), last_end + dt.timedelta(days=16), prefs, state)
+check("new round not repeated next day", not p7["new"] and not p7["expiring"])
+p8 = plan([], last_end + dt.timedelta(days=38), prefs, state)
+check("new round gets its own expiry reminder", len(p8["expiring"]) == 1)
+_, html_back, _ = build(p6, matrix(d0), settings, {"emails": 1, "web": 0}, test=True)
+check("repeat shows 'Back again' tag", "Back again" in html_back)
+
 m = matrix(d0)
 check("card table has rows", len(m["rows"]) >= 10)
 subj, html_doc, text = build(p1, m, settings, {"emails": 13, "web": 0}, test=True)

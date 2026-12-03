@@ -55,7 +55,7 @@ def source_link(d: dict, recipient: str) -> str:
     return ""
 
 
-def when(d: dict) -> str:
+def ends(d: dict) -> str:
     left = d.get("days_left")
     if left is None:
         return "No end date"
@@ -64,6 +64,17 @@ def when(d: dict) -> str:
     if left == 1:
         return "Ends tomorrow"
     return f"Ends {dt.date.fromisoformat(d['expires']):%b %-d}"
+
+
+def when(d: dict) -> str:
+    """End date, prefixed with a "Back again" tag when this is a repeat round of an offer."""
+    r = d.get("repeat")
+    if not r:
+        return ends(d)
+    tag = "🔁 Back again"
+    if r.get("once_per_customer"):
+        tag += " (one per customer: skip if you used it last time)"
+    return f"{tag} · {ends(d)}"
 
 
 def short_value(d: dict) -> str:
