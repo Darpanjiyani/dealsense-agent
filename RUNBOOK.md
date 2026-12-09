@@ -40,6 +40,12 @@ All dates are **America/Los_Angeles**. The scripts handle this; never use the se
        - `est_value_usd`: only when the formula can't know the value (e.g. a perk)
        - `once_per_customer`: `true` only if the offer text says it can be used once per account ("first order", "one-time use", "new customers only"); otherwise leave it out
    - Chase and Capital One merchant offers are images; their text won't list merchants. Record one `activation_reminder` per card instead of guessing.
+   - **Uber emails** (`issuer: "Uber"`, `card: "uber_account"`):
+     - Ride promos ("X% off your next N rides"): `category: "rideshare"`, `fits: ["uber rides"]`, `value_type: "discount"`, `max_reward_usd` = per-ride max × number of rides, `activation_required: false` when it says it was applied automatically.
+     - Eats promos: `category: "food_delivery"`, `fits: ["uber eats"]`.
+     - Gift-card discounts: `fits: ["uber eats", "uber rides"]`; set `est_value_usd` to the discount on a typical $100 card.
+     - `expires`: the date in the terms. "Valid through December 14, 12:00 AM" means the last usable day is Dec 13.
+     - **Receipt guard:** if an Uber email turns out to be a trip or order receipt (pickup/drop-off address, items ordered, amount charged) or anything about a job application, stop reading it, extract nothing, and just label it processed.
    - Run `python3 scripts/deals.py check out/extracted.json`. Fix any INVALID errors before continuing.
 4. **Public sources and the card-per-category table:**
    - Run the `daily_queries` in `config/public_sources.yaml` with WebSearch (fill in `{month} {year}`; at most `max_searches_per_run`). Fetch a page only if a snippet looks like it passes the rules.

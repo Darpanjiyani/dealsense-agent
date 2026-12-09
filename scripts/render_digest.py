@@ -25,13 +25,13 @@ from card_matrix import matrix  # noqa: E402
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "out"
 ISSUER_COLOR = {"Chase": "#117ACA", "Discover": "#E5660C", "Capital One": "#C8102E",
-                "PayPal": "#003087", "Public": "#555555"}
+                "PayPal": "#003087", "Uber": "#000000", "Public": "#555555"}
 SHORT_LABEL = {
     "food_delivery": "Uber Eats", "dining": "Restaurants", "groceries": "Groceries",
     "online_shopping": "Amazon & online", "gas": "Gas", "drugstores": "Drugstores",
     "utilities": "Phone & internet bills", "entertainment": "Entertainment", "streaming": "Streaming",
     "home_improvement": "Home improvement", "department_stores": "Department stores",
-    "rideshare": "Rideshare", "travel": "Travel", "everything_else": "everything else",
+    "rideshare": "Uber rides", "travel": "Travel", "everything_else": "everything else",
 }
 # inline style snippets (kept short: they are repeated)
 F = "font-family:Roboto,Helvetica,Arial,sans-serif;"

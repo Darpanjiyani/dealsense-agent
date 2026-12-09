@@ -16,7 +16,8 @@ import subprocess
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-ALLOWED_EMAIL_DOMAINS = ("example.com", "anthropic.com", "chase.com", "capitalone.com", "discover.com", "paypal.com")
+ALLOWED_EMAIL_DOMAINS = ("example.com", "anthropic.com", "chase.com", "capitalone.com", "discover.com", "paypal.com",
+                         "uber.com")  # companies' public sender addresses, not personal data
 FAKE_LAST4 = {"1111", "2222", "0000"}
 PATTERNS = {
     "email address": re.compile(r"[\w.+-]+@([\w-]+\.)+[a-z]{2,}", re.I),

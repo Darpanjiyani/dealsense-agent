@@ -7,6 +7,7 @@ categories:
   groceries: 5          # local grocery stores
   online_shopping: 4    # Amazon
   dining: 4
+  rideshare: 4         # Uber rides, used a lot (added 2026-12-09)
   gas: 3
   streaming: 3
   drugstores: 2
@@ -19,6 +20,9 @@ favorite_merchants:        # EXAMPLE
   - name: Uber Eats
     frequency: daily       # top boost: any Uber Eats / Uber One deal ranks first
     keywords: [uber eats, ubereats, uber one]
+  - name: Uber rides
+    frequency: often
+    keywords: [uber ride, uber rides, uber trip, uberx]
   - name: Amazon
     frequency: often
     keywords: [amazon]

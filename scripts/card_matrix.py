@@ -34,7 +34,7 @@ CATEGORIES = {
     "streaming": "Streaming",
     "home_improvement": "Home improvement",
     "department_stores": "Department stores",
-    "rideshare": "Rideshare",
+    "rideshare": "Uber rides / rideshare",
     "travel": "Travel",
     "everything_else": "Everything else",
 }

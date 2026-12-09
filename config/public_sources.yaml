@@ -14,7 +14,7 @@ max_searches_per_run: 4    # cost control
 
 # Every day: searches about the stores you use most and your cards' offer programs.
 daily_queries:
-  - "doctorofcredit Uber Eats {month} {year}"
+  - "doctorofcredit Uber Eats Uber One rides {month} {year}"
   - "doctorofcredit Chase Offers {month} {year}"
   - "doctorofcredit Capital One Offers {month} {year}"   # Discover is now Capital One
   - "doctorofcredit PayPal offer {month} {year}"
@@ -28,7 +28,7 @@ include_rules:
   - from an allowed domain
   - post or update dated within the last 14 days
   - names a stated end date in the future, or is clearly ongoing
-  - involves one of your issuers (Chase, Discover/Capital One, PayPal) OR a favorite merchant (Uber Eats, Amazon, grocery)
+  - involves one of your issuers (Chase, Discover/Capital One, PayPal) OR a favorite merchant (Uber Eats, Uber rides, Amazon, grocery)
   - not a credit card signup bonus, upgrade offer, or bank account opening bonus
   - not for a card you don't hold (Sapphire, Amex, Prime Visa, co-brands, etc.)
 

@@ -88,6 +88,12 @@ merchant_notes:
     discover_it: Do NOT count on 5%. Historically Uber Eats has not coded as restaurants on Discover; unconfirmed for Q4 2026.
     paypal_debit: 5% reported by users when the Restaurants category is selected. Anecdotal; verify on the first order's points. Stacks with PayPal app Uber Eats offers.
     best: PayPal Debit (Restaurants category selected), fallback Chase Freedom Unlimited.
+  uber_rides:
+    chase_freedom_unlimited: 1.5%. No bonus for Uber (the 2% rideshare promo is Lyft only).
+    paypal_debit: 5% only if Rideshare & Transit is that month's pick (one category per month).
+    best: Freedom Unlimited 1.5%, unless PayPal's monthly pick is Rideshare.
+  uber_gift_cards:
+    note: Discounted Uber gift cards (e.g. 15% off in the app) beat any card rate for Uber Eats + rides spending.
   amazon:
     best: Chase Freedom Unlimited 1.5% (no 5% Amazon quarter on Discover in Q4 2026 or Q1 2027).
 

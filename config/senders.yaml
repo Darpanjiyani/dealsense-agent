@@ -9,6 +9,7 @@ allow:                      # marketing / offers streams
   capitalone: [email.capitalone.com, offer.capitalone.com, communication.capitalone.com]
   discover:   [card-e.em.discover.com]
   paypal:     [news.paypal.com]
+  uber:       [uber@uber.com, noreply@uber.com, ubereats@uber.com]   # exact addresses, NOT all of uber.com
 
 block:                      # never read, even if they match the allowlist query
   - noreplyalerts@chase.com                       # Zelle, deposits, account alerts
@@ -17,6 +18,8 @@ block:                      # never read, even if they match the allowlist query
   - experience.capitalone.com                     # surveys
   - services.discover.com                         # payments, transaction alerts
   - service@paypal.com                            # verification codes, receipts
+  - talent@uber.com                               # Uber job applications: never read
+  - uber.us@uber.com                              # Uber trip / Eats order receipts
 
 # Subjects to drop even from allowed senders (not spending deals).
 skip_subject_keywords:
@@ -38,6 +41,15 @@ skip_subject_keywords:
   - savings made simple
   - make your money work harder
   - café locations
+  # Uber: receipts, account and job emails (promos only from Uber)
+  - trip with uber
+  - your uber eats order
+  - receipt
+  - order from
+  - job application
+  - interest in uber
+  - verification code
+  - membership has renewed
 
 lookback_days_first_run: 30
 lookback_days_daily: 3      # overlap; the Processed label prevents double counting

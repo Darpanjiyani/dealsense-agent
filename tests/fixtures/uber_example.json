@@ -1,0 +1,88 @@
+{
+  "run": "EXAMPLE fixture: Uber promo shapes, fake email thread IDs, no personal data",
+  "deals": [
+    {
+      "issuer": "Uber",
+      "card": "uber_account",
+      "merchant": "Uber rides",
+      "offer": "Up to 85% off your next 2 rides (max $17 per ride), already applied to your account",
+      "kind": "deal",
+      "value_type": "discount",
+      "value": 85,
+      "max_reward_usd": 34,
+      "min_spend_usd": null,
+      "expires": "2026-12-13",
+      "activation_required": false,
+      "category": "rideshare",
+      "fits": [
+        "uber rides"
+      ],
+      "scope": "merchant",
+      "friction": "low",
+      "action": "Nothing to activate: it applies to your next 2 personal rides automatically (not Uber Reserve). Use it by Dec 13.",
+      "relevance": "You ride Uber often",
+      "sources": [
+        {
+          "type": "email",
+          "thread_id": "example-uber-thread-01",
+          "received": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "issuer": "Uber",
+      "card": "uber_account",
+      "merchant": "Uber gift cards (in app)",
+      "offer": "15% off Uber gift cards in the app (limit 3, limited time); usable for Uber Eats and rides",
+      "kind": "deal",
+      "value_type": "discount",
+      "value": 15,
+      "max_reward_usd": null,
+      "min_spend_usd": null,
+      "expires": null,
+      "activation_required": false,
+      "category": "food_delivery",
+      "fits": [
+        "uber eats",
+        "uber rides"
+      ],
+      "scope": "merchant",
+      "friction": "low",
+      "est_value_usd": 15,
+      "action": "Uber or Uber Eats app > Gift cards > buy one for yourself at 15% off, then spend it on your daily Eats orders and rides",
+      "relevance": "Effectively 15% off your Uber Eats and rides spending, more than any card earns",
+      "sources": [
+        {
+          "type": "email",
+          "thread_id": "example-uber-thread-02",
+          "received": "2026-12-09"
+        }
+      ]
+    },
+    {
+      "issuer": "Uber",
+      "card": "uber_account",
+      "merchant": "Uber rides",
+      "offer": "Up to 60% off your next ride (max $17)",
+      "kind": "deal",
+      "value_type": "discount",
+      "value": 60,
+      "max_reward_usd": 17,
+      "min_spend_usd": null,
+      "expires": "2026-11-30",
+      "activation_required": false,
+      "category": "rideshare",
+      "fits": [
+        "uber rides"
+      ],
+      "action": "n/a (expired)",
+      "sources": [
+        {
+          "type": "email",
+          "thread_id": "example-uber-thread-03",
+          "received": "2026-11-25"
+        }
+      ]
+    }
+  ]
+}

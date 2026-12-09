@@ -76,5 +76,20 @@ check("digest renders", "Best pick today" in html_doc and "WHICH CARD TO USE" in
 check("digest is slim (< 12k chars)", len(html_doc) < 12000)
 check("no long digit strings in digest", not any(c.isdigit() and len(c) >= 12 for c in html_doc.split()))
 
+# --- Uber source (added 2026-12-09)
+sys.path.insert(0, str(HERE))
+from gmail_query import build_query  # noqa: E402
+senders = yaml.safe_load((ROOT / "config/senders.yaml").read_text())
+q = build_query(senders, 3)
+check("Uber promo senders are searched", "from:uber@uber.com" in q and "from:noreply@uber.com" in q)
+check("Uber job-application sender is excluded", "-from:talent@uber.com" in q and "from:uber.com " not in q)
+ux = json.loads((ROOT / "tests/fixtures/uber_example.json").read_text())["deals"]
+check("Uber fixture valid", not [e for i, d in enumerate(ux) for e in validate(d, i)])
+pu = plan(copy.deepcopy(ux), dt.date(2026, 12, 9), prefs, {"deals": {}})
+check("Uber ride promo gets the Uber-rides boost", pu["best_pick"]["merchant"] == "Uber rides" and "Uber rides habit" in pu["best_pick"]["why"])
+check("expired Uber promo skipped", pu["skipped"]["expired"] == 1)
+mu = matrix(dt.date(2026, 12, 9))
+check("card table has an Uber rides row", any(r["category"] == "rideshare" and r["weight"] >= 3 for r in mu["rows"]))
+
 print("SELFTEST", "FAILED: " + ", ".join(fail) if fail else "OK")
 sys.exit(1 if fail else 0)

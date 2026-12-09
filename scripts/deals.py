@@ -32,7 +32,7 @@ REQUIRED = ["issuer", "card", "merchant", "offer", "kind", "value_type",
 ENUMS = {
     "kind": {"deal", "activation_reminder", "perk", "ignore"},
     "value_type": {"percent_back", "fixed_reward", "discount", "points_discount", "perk", "none"},
-    "issuer": {"Chase", "Discover", "Capital One", "PayPal", "Public"},
+    "issuer": {"Chase", "Discover", "Capital One", "PayPal", "Uber", "Public"},
 }
 
 
