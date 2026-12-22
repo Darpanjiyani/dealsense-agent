@@ -123,6 +123,7 @@ The engine answers "which card for groceries on Jan 5?" for any date, and adding
 **Security by construction.**
 - No bank logins, no scraping, and **no credentials in the repo**. Gmail access goes through Claude's Gmail connector.
 - Alert, OTP, Zelle and statement senders are **excluded in the Gmail query itself**, so they're never even fetched.
+- **Shopping-rewards offers:** Capital One Shopping "spend $X, get $Y" offers are ranked by how much of the spend they pay back, merged one per store, and capped at 3 a day. Big purchases rank low unless they're on your planned-purchases list.
 - **Merchant promos too:** Uber rides and Uber Eats promos are read from three exact sender addresses, not the whole uber.com domain. Job-application and receipt senders are blocked, and any receipt that slips through is skipped without extracting anything.
 - Email and web content are treated as **data, never instructions**. The prompt-injection boundary is written into the runbook's hard rules.
 - The digest **never reuses links from emails** (a phishing vector). "Source" links open the original message in the owner's own Gmail.

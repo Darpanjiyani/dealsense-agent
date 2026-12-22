@@ -10,6 +10,7 @@ allow:                      # marketing / offers streams
   discover:   [card-e.em.discover.com]
   paypal:     [news.paypal.com]
   uber:       [uber@uber.com, noreply@uber.com, ubereats@uber.com]   # exact addresses, NOT all of uber.com
+  capitalone_shopping: [capitaloneshopping.com]   # hello@ and hello@accounts. both send offers (~5/day); sign-in links skipped by subject
 
 block:                      # never read, even if they match the allowlist query
   - noreplyalerts@chase.com                       # Zelle, deposits, account alerts
@@ -50,6 +51,11 @@ skip_subject_keywords:
   - interest in uber
   - verification code
   - membership has renewed
+  # Capital One Shopping account emails (sign-in links come from the same address as offers)
+  - magic link
+  - sign in to
+  - reset your password
+  - confirm your email
 
 lookback_days_first_run: 30
 lookback_days_daily: 3      # overlap; the Processed label prevents double counting

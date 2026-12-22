@@ -25,7 +25,7 @@ from card_matrix import matrix  # noqa: E402
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "out"
 ISSUER_COLOR = {"Chase": "#117ACA", "Discover": "#E5660C", "Capital One": "#C8102E",
-                "PayPal": "#003087", "Uber": "#000000", "Public": "#555555"}
+                "PayPal": "#003087", "Uber": "#000000", "Capital One Shopping": "#00796B", "Public": "#555555"}
 SHORT_LABEL = {
     "food_delivery": "Uber Eats", "dining": "Restaurants", "groceries": "Groceries",
     "online_shopping": "Amazon & online", "gas": "Gas", "drugstores": "Drugstores",
@@ -68,9 +68,11 @@ def ends(d: dict) -> str:
 
 def when(d: dict) -> str:
     """End date, prefixed with a "Back again" tag when this is a repeat round of an offer."""
+    if d.get("upgrade"):
+        return f"⬆ Better offer than before · {ends(d)}"
     r = d.get("repeat")
     if not r:
-        return ends(d)
+        return ends(d) + (" · single-use" if d.get("once_per_customer") else "")
     tag = "🔁 Back again"
     if r.get("once_per_customer"):
         tag += " (one per customer: skip if you used it last time)"
@@ -180,7 +182,13 @@ def build(plan: dict, m: dict, settings: dict, stats: dict, test: bool) -> tuple
     best_id = best and best.get("id")
     min_score = float(dg.get("min_score", 2))
     pool = [d for d in plan["new"] if d.get("id") != best_id and d["kind"] in ("deal", "perk")]
-    new_rest = [d for d in pool if d["score"] >= min_score][: dg["max_top_deals"]]
+    caps = dg.get("max_per_source", {})  # e.g. Capital One Shopping sends ~5 offers a day: show the best 3
+    new_rest, per_src = [], {}
+    for d in (x for x in pool if x["score"] >= min_score):
+        n = per_src.get(d["issuer"], 0)
+        if n < caps.get(d["issuer"], 99) and len(new_rest) < dg["max_top_deals"]:
+            new_rest.append(d)
+            per_src[d["issuer"]] = n + 1
     hidden = len(pool) - len(new_rest)
     expiring = [d for d in plan["expiring"] if d.get("id") != best_id]
 

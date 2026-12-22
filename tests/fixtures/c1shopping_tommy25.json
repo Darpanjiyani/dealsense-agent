@@ -1,0 +1,29 @@
+{
+  "deals": [
+    {
+      "issuer": "Capital One Shopping",
+      "card": "capital_one_shopping",
+      "merchant": "Tommy Hilfiger",
+      "offer": "Spend $25, get $25 in Rewards",
+      "kind": "deal",
+      "value_type": "fixed_reward",
+      "value": 25,
+      "max_reward_usd": 25,
+      "min_spend_usd": 25,
+      "expires": null,
+      "activation_required": true,
+      "category": "apparel",
+      "scope": "merchant",
+      "dedupe_by": "merchant",
+      "once_per_customer": true,
+      "action": "Click 'Unlock offer' in the email or Capital One Shopping app, then buy within 24 hours in that same browser. No other cashback site, ad blocker off. Spend minimum = one order after discounts, before tax and shipping. Rewards come as gift cards.",
+      "sources": [
+        {
+          "type": "email",
+          "thread_id": "example-c1shopping-thread-09",
+          "received": "2026-12-14"
+        }
+      ]
+    }
+  ]
+}

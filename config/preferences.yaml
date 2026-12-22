@@ -7,6 +7,7 @@ categories:
   groceries: 5          # local grocery stores
   online_shopping: 4    # Amazon
   dining: 4
+  apparel: 2           # clothes & shoes (Capital One Shopping store offers, added 2026-12-22)
   rideshare: 4         # Uber rides, used a lot (added 2026-12-09)
   gas: 3
   streaming: 3
@@ -38,3 +39,8 @@ ignore:
 
 # Ignore deals worth less than this (estimated $ value at typical spend).
 min_value_usd: 2
+
+# Big purchases you're already planning. A Capital One Shopping (or any) offer at a store or
+# for an item listed here skips the 'big purchase' penalty and gets a boost.
+# Example:  - {item: laptop, keywords: [laptop, lenovo, hp, dell]}
+planned_purchases: []

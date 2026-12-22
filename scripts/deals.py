@@ -9,6 +9,10 @@ Expiry is NOT part of the fingerprint, so a promo re-sent or extended keeps
 the same ID and just updates its expiry. If it comes back AFTER its previous
 end date, ledger.py treats it as a new round and shows it again.
 
+Optional field `dedupe_by: "merchant"` = one deal per store whatever the offer size (used for
+Capital One Shopping, which emails several variants of the same store offer). Within a batch the
+biggest variant wins; ledger.py re-announces it only if the offer gets meaningfully better.
+
 Optional field `once_per_customer: true` = the offer text says it can only be
 used once per account (e.g. "first order", "one-time use"). A repeat round of
 such an offer is still shown, with a "skip if you used it" note.
@@ -32,7 +36,7 @@ REQUIRED = ["issuer", "card", "merchant", "offer", "kind", "value_type",
 ENUMS = {
     "kind": {"deal", "activation_reminder", "perk", "ignore"},
     "value_type": {"percent_back", "fixed_reward", "discount", "points_discount", "perk", "none"},
-    "issuer": {"Chase", "Discover", "Capital One", "PayPal", "Uber", "Public"},
+    "issuer": {"Chase", "Discover", "Capital One", "PayPal", "Uber", "Capital One Shopping", "Public"},
 }
 
 
@@ -40,9 +44,17 @@ def norm(s) -> str:
     return re.sub(r"[^a-z0-9%$.]+", " ", str(s or "").lower()).strip()
 
 
+def payout(d: dict) -> float:
+    """The reward a deal pays at most (for comparing variants of the same store offer)."""
+    return float(d.get("max_reward_usd") or d.get("value") or 0)
+
+
 def fingerprint(d: dict) -> str:
-    key = "|".join([norm(d["issuer"]), norm(d["merchant"]), d["value_type"],
-                    norm(d.get("value")), norm(d.get("max_reward_usd")), norm(d.get("min_spend_usd"))])
+    if d.get("dedupe_by") == "merchant":
+        key = "|".join([norm(d["issuer"]), norm(d["merchant"]), "per-merchant"])
+    else:
+        key = "|".join([norm(d["issuer"]), norm(d["merchant"]), d["value_type"],
+                        norm(d.get("value")), norm(d.get("max_reward_usd")), norm(d.get("min_spend_usd"))])
     return hashlib.sha256(key.encode()).hexdigest()[:12]
 
 
@@ -72,6 +84,10 @@ def merge(deals: list[dict]) -> list[dict]:
         d["id"] = fingerprint(d)
         if d["id"] in out:
             o = out[d["id"]]
+            if d.get("dedupe_by") == "merchant" and payout(d) > payout(o):
+                srcs = o["sources"] + [s for s in d["sources"] if s not in o["sources"]]
+                o.clear(); o.update(d); o["sources"] = srcs  # keep the biggest variant of this store's offer
+                continue
             o["sources"] += [s for s in d["sources"] if s not in o["sources"]]
             if (d.get("expires") or "") > (o.get("expires") or ""):
                 o["expires"] = d["expires"]

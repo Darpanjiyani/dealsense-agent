@@ -40,6 +40,26 @@ All dates are **America/Los_Angeles**. The scripts handle this; never use the se
        - `est_value_usd`: only when the formula can't know the value (e.g. a perk)
        - `once_per_customer`: `true` only if the offer text says it can be used once per account ("first order", "one-time use", "new customers only"); otherwise leave it out
    - Chase and Capital One merchant offers are images; their text won't list merchants. Record one `activation_reminder` per card instead of guessing.
+   - **Capital One Shopping emails** (~5 a day, `issuer: "Capital One Shopping"`, `card: "capital_one_shopping"`):
+     - Triage on subject and snippet first ("Spend $50, Get $50 in Rewards at X", "Earn 56% in Rewards…"). Open at most 6 a day, the best offers first, and run big ones through `clean_email.py`.
+     - **Keep only:**
+       - "spend $X, get $Y" where Y is at least 30% of X
+       - percentage rewards of 20% or more
+       - anything at a favorite store or matching `planned_purchases`
+     - **Mark `kind: ignore`:**
+       - single-item "price drop" alerts
+       - "we found coupons"
+       - business software and services the owner doesn't use (e.g. sales tools like Apollo)
+       - sign-in emails
+     - **Fields:**
+       - `dedupe_by: "merchant"` (one deal per store)
+       - `category` by store type: `apparel` for clothes and shoes, `electronics` for phones, laptops and TVs, `online_shopping` only for general stores like Amazon or Walmart
+       - spend-$X-get-$Y deals: `value_type: "fixed_reward"`, `value` = `max_reward_usd` = Y, `min_spend_usd` = X
+       - percent deals: `value_type: "percent_back"`, `value` = %, `max_reward_usd` = the "up to" cap
+       - `once_per_customer: true` when it says "single-use" or "limit 1 email bonus per user"
+       - `activation_required: true`
+       - `expires` from "Expiring Dec 25" or "ends on December 25, 2026"
+     - **`action` must say:** click "Unlock/Activate offer" in the email or app, then buy within 24 hours in that same browser. Use no other cashback site, and turn ad blockers off. The spend minimum is one order, after discounts and before tax and shipping. Rewards come as gift cards.
    - **Uber emails** (`issuer: "Uber"`, `card: "uber_account"`):
      - Ride promos ("X% off your next N rides"): `category: "rideshare"`, `fits: ["uber rides"]`, `value_type: "discount"`, `max_reward_usd` = per-ride max × number of rides, `activation_required: false` when it says it was applied automatically.
      - Eats promos: `category: "food_delivery"`, `fits: ["uber eats"]`.

@@ -94,6 +94,9 @@ merchant_notes:
     best: Freedom Unlimited 1.5%, unless PayPal's monthly pick is Rideshare.
   uber_gift_cards:
     note: Discounted Uber gift cards (e.g. 15% off in the app) beat any card rate for Uber Eats + rides spending.
+  capital_one_shopping:
+    note: Capital One Shopping is a free shopping-rewards site/extension, not a card. Its rewards stack ON TOP of
+      whatever card you pay with, and are redeemable only for gift cards.
   amazon:
     best: Chase Freedom Unlimited 1.5% (no 5% Amazon quarter on Discover in Q4 2026 or Q1 2027).
 

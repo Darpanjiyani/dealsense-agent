@@ -9,6 +9,8 @@ Rules (the "no duplicates" contract):
   * REPEAT ROUNDS: if the same offer comes back after its previous end date has passed, it is a fresh
     chance to use it, so it starts a new round: shown as new again (tagged "Back again") and gets its
     own expiry reminder. Offers marked `once_per_customer` still show, with a "skip if you used it" note.
+  * PER-STORE OFFERS (`dedupe_by: merchant`, e.g. Capital One Shopping): one deal per store; shown again
+    only if the offer becomes >=25% bigger (tagged "Better offer").
   * Deals without an end date retire 30 days after last seen; dated deals 120 days after they end
     (kept that long so a returning offer is recognised as "Back again").
 
@@ -29,7 +31,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from common import today_local  # noqa: E402
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from deals import merge, validate  # noqa: E402
+from deals import merge, payout, validate  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 STATE = ROOT / "data/seen_deals.json"
@@ -41,6 +43,7 @@ RETIRE_DATED_DAYS = 120  # days after expiry before a dated record is dropped
 FREQ_BOOST = {"daily": 2.5, "often": 2.0, "weekly": 1.5}
 FRICTION = {"low": 1.0, "medium": 0.8, "high": 0.5}
 TYPICAL_SPEND = 50  # $ used to value uncapped percent offers
+UPGRADE_FACTOR = 1.25  # a per-store offer (dedupe_by merchant) is re-announced if it pays >=25% more
 
 
 def days_left(d: dict, today: dt.date):
@@ -54,8 +57,8 @@ def score(d: dict, prefs: dict, today: dt.date) -> tuple[float, str]:
         val = float(d["est_value_usd"])
     elif vt in ("fixed_reward", "discount"):
         val = float(cap or v)
-    elif vt == "percent_back":
-        val = float(cap) if cap else v / 100 * TYPICAL_SPEND
+    elif vt == "percent_back":  # "up to $1,000" is a ceiling, not what you'd earn: value a typical purchase
+        val = min(float(cap), v / 100 * TYPICAL_SPEND) if cap else v / 100 * TYPICAL_SPEND
     elif vt == "points_discount":
         val = v / 100 * TYPICAL_SPEND
     elif d["kind"] == "activation_reminder":
@@ -82,9 +85,28 @@ def score(d: dict, prefs: dict, today: dt.date) -> tuple[float, str]:
     elif d.get("scope", "merchant") == "merchant" and d["category"] != "any":
         rel *= 0.5
         why.append("store you don't usually use")
-    if (d.get("min_spend_usd") or 0) >= 100 and not fav_hit:
+    planned = next((p for p in prefs.get("planned_purchases") or []
+                    if any(k in text for k in p.get("keywords", [p["item"].lower()]))), None)
+    if planned:
+        rel *= 1.5
+        why.append(f"on your planned list ({planned['item']})")
+    min_spend = d.get("min_spend_usd") or 0
+    if min_spend >= 200 and not (fav_hit or planned):
+        rel *= 0.2
+        why.append(f"big purchase (${min_spend:g}+): only if you already planned it")
+    elif min_spend >= 100 and not (fav_hit or planned):
         rel *= 0.4
-        why.append(f"needs ${d['min_spend_usd']:g}+ spend")
+        why.append(f"needs ${min_spend:g}+ spend")
+    # payback: how much of what you spend comes back ("spend $50, get $50" = 100%)
+    reward = float(cap or v or 0)
+    ratio = (reward / min_spend) if (vt in ("fixed_reward", "discount") and min_spend) else \
+        (v / 100 if vt == "percent_back" and v else None)
+    if ratio is not None and ratio >= 0.5:
+        rel *= 2.0
+        why.append(f"pays back {min(ratio, 1):.0%} of the spend")
+    elif ratio is not None and ratio >= 0.25:
+        rel *= 1.4
+        why.append(f"pays back {ratio:.0%}")
 
     ease = FRICTION.get(d.get("friction", "low"), 1.0)
     if ease < 1:
@@ -129,6 +151,16 @@ def plan(extracted: list[dict], today: dt.date, prefs: dict, state: dict) -> dic
                         "reported_new": today.isoformat(), "reminded": None, "deal": d})
             if left is not None and left <= REMIND_DAYS:
                 rec["reminded"] = today.isoformat()  # new + expiring = shown once, in Expiring
+                expiring.append(d)
+            else:
+                new.append(d)
+        elif d.get("dedupe_by") == "merchant" and payout(d) >= UPGRADE_FACTOR * payout(rec.get("deal") or {}) > 0:
+            # same store, clearly better offer (e.g. $25 -> $50 back): worth telling once more
+            d["upgrade"] = {"from": rec["deal"]["offer"]}
+            rec.update({"offer": d["offer"], "expires": d.get("expires"), "last_seen": today.isoformat(),
+                        "reported_new": today.isoformat(), "reminded": None, "deal": d})
+            if left is not None and left <= REMIND_DAYS:
+                rec["reminded"] = today.isoformat()
                 expiring.append(d)
             else:
                 new.append(d)

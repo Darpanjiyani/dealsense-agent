@@ -91,5 +91,31 @@ check("expired Uber promo skipped", pu["skipped"]["expired"] == 1)
 mu = matrix(dt.date(2026, 12, 9))
 check("card table has an Uber rides row", any(r["category"] == "rideshare" and r["weight"] >= 3 for r in mu["rows"]))
 
+# --- Capital One Shopping source (added 2026-12-22)
+from render_digest import build as build_digest  # noqa: E402
+q = build_query(yaml.safe_load((ROOT / "config/senders.yaml").read_text()), 3)
+check("Capital One Shopping senders are searched", "from:capitaloneshopping.com" in q)
+skips = [k.lower() for k in yaml.safe_load((ROOT / "config/senders.yaml").read_text())["skip_subject_keywords"]]
+check("Capital One Shopping sign-in emails are skipped", "magic link" in skips)
+cx = json.loads((ROOT / "tests/fixtures/c1shopping_2026-12-22.json").read_text())["deals"]
+check("C1 Shopping fixture valid", not [e for i, d in enumerate(cx) for e in validate(d, i)])
+check("same store's offer variants merge into one deal", len(merge(cx)) == len(cx) - 1)
+d22 = dt.date(2026, 12, 22)
+pc = plan(copy.deepcopy(cx), d22, prefs, {"deals": {}})
+sc = {d["merchant"]: d["score"] for d in pc["new"] + pc["expiring"]}
+check("spend-$50-get-$50 outranks spend-$350-get-$200 (big purchase guard)", sc["Tommy Hilfiger"] > sc["Samsung"] and sc["Everlane"] > sc["Samsung"])
+check("'up to $1,000' percent offer is not valued at the cap", sc["Skechers"] < 50)
+st = {"deals": {}}
+t25 = json.loads((ROOT / "tests/fixtures/c1shopping_tommy25.json").read_text())["deals"]
+p1 = plan(copy.deepcopy(t25), dt.date(2026, 12, 14), prefs, st)
+p2 = plan(copy.deepcopy(cx), d22, prefs, st)
+tommy2 = [d for d in p2["new"] + p2["expiring"] if d["merchant"] == "Tommy Hilfiger"]
+check("store offer that grows ($25 -> $50) is re-announced as a better offer", len(p1["new"]) == 1 and tommy2 and tommy2[0].get("upgrade"))
+p3 = plan(copy.deepcopy(cx), d22 + dt.timedelta(days=1), prefs, st)
+check("same better offer is not repeated next day", not [d for d in p3["new"] if d["merchant"] == "Tommy Hilfiger"])
+_, _, txt = build_digest(pc, matrix(d22), settings, {"emails": 8, "web": 0}, False)
+more = txt.split("MORE NEW DEALS")[1].split("\n\n")[0] if "MORE NEW DEALS" in txt else ""
+check("at most 3 Capital One Shopping offers listed a day", more.count("Capital One Shopping") <= 3)
+
 print("SELFTEST", "FAILED: " + ", ".join(fail) if fail else "OK")
 sys.exit(1 if fail else 0)

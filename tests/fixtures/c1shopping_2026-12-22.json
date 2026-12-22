@@ -1,0 +1,205 @@
+{
+  "run": "EXAMPLE fixture: Capital One Shopping offer shapes, fake email thread IDs",
+  "deals": [
+    {
+      "issuer": "Capital One Shopping",
+      "card": "capital_one_shopping",
+      "merchant": "Tommy Hilfiger",
+      "offer": "Spend $50, get $50 in Rewards",
+      "kind": "deal",
+      "value_type": "fixed_reward",
+      "value": 50,
+      "max_reward_usd": 50,
+      "min_spend_usd": 50,
+      "expires": "2026-12-25",
+      "activation_required": true,
+      "category": "apparel",
+      "scope": "merchant",
+      "dedupe_by": "merchant",
+      "once_per_customer": true,
+      "action": "Click 'Unlock offer' in the email or Capital One Shopping app, then buy within 24 hours in that same browser. No other cashback site, ad blocker off. Spend minimum = one order after discounts, before tax and shipping. Rewards come as gift cards.",
+      "sources": [
+        {
+          "type": "email",
+          "thread_id": "example-c1shopping-thread-01",
+          "received": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "issuer": "Capital One Shopping",
+      "card": "capital_one_shopping",
+      "merchant": "Tommy Hilfiger",
+      "offer": "Spend $50, get $50 in Rewards",
+      "kind": "deal",
+      "value_type": "fixed_reward",
+      "value": 50,
+      "max_reward_usd": 50,
+      "min_spend_usd": 50,
+      "expires": null,
+      "activation_required": true,
+      "category": "apparel",
+      "scope": "merchant",
+      "dedupe_by": "merchant",
+      "once_per_customer": true,
+      "action": "Click 'Unlock offer' in the email or Capital One Shopping app, then buy within 24 hours in that same browser. No other cashback site, ad blocker off. Spend minimum = one order after discounts, before tax and shipping. Rewards come as gift cards.",
+      "sources": [
+        {
+          "type": "email",
+          "thread_id": "example-c1shopping-thread-02",
+          "received": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "issuer": "Capital One Shopping",
+      "card": "capital_one_shopping",
+      "merchant": "Everlane",
+      "offer": "Spend $50, get $50 in Rewards",
+      "kind": "deal",
+      "value_type": "fixed_reward",
+      "value": 50,
+      "max_reward_usd": 50,
+      "min_spend_usd": 50,
+      "expires": null,
+      "activation_required": true,
+      "category": "apparel",
+      "scope": "merchant",
+      "dedupe_by": "merchant",
+      "once_per_customer": true,
+      "action": "Click 'Unlock offer' in the email or Capital One Shopping app, then buy within 24 hours in that same browser. No other cashback site, ad blocker off. Spend minimum = one order after discounts, before tax and shipping. Rewards come as gift cards.",
+      "sources": [
+        {
+          "type": "email",
+          "thread_id": "example-c1shopping-thread-03",
+          "received": "2026-12-20"
+        }
+      ]
+    },
+    {
+      "issuer": "Capital One Shopping",
+      "card": "capital_one_shopping",
+      "merchant": "The North Face",
+      "offer": "Spend $50, get $50 in Rewards",
+      "kind": "deal",
+      "value_type": "fixed_reward",
+      "value": 50,
+      "max_reward_usd": 50,
+      "min_spend_usd": 50,
+      "expires": null,
+      "activation_required": true,
+      "category": "apparel",
+      "scope": "merchant",
+      "dedupe_by": "merchant",
+      "once_per_customer": true,
+      "action": "Click 'Unlock offer' in the email or Capital One Shopping app, then buy within 24 hours in that same browser. No other cashback site, ad blocker off. Spend minimum = one order after discounts, before tax and shipping. Rewards come as gift cards.",
+      "sources": [
+        {
+          "type": "email",
+          "thread_id": "example-c1shopping-thread-04",
+          "received": "2026-12-20"
+        }
+      ]
+    },
+    {
+      "issuer": "Capital One Shopping",
+      "card": "capital_one_shopping",
+      "merchant": "adidas",
+      "offer": "Spend $25, get $25 in Rewards",
+      "kind": "deal",
+      "value_type": "fixed_reward",
+      "value": 25,
+      "max_reward_usd": 25,
+      "min_spend_usd": 25,
+      "expires": null,
+      "activation_required": true,
+      "category": "apparel",
+      "scope": "merchant",
+      "dedupe_by": "merchant",
+      "once_per_customer": true,
+      "action": "Click 'Unlock offer' in the email or Capital One Shopping app, then buy within 24 hours in that same browser. No other cashback site, ad blocker off. Spend minimum = one order after discounts, before tax and shipping. Rewards come as gift cards.",
+      "sources": [
+        {
+          "type": "email",
+          "thread_id": "example-c1shopping-thread-05",
+          "received": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "issuer": "Capital One Shopping",
+      "card": "capital_one_shopping",
+      "merchant": "Skechers",
+      "offer": "Earn 56% in Rewards (up to $1,000)",
+      "kind": "deal",
+      "value_type": "percent_back",
+      "value": 56,
+      "max_reward_usd": 1000,
+      "min_spend_usd": null,
+      "expires": null,
+      "activation_required": true,
+      "category": "apparel",
+      "scope": "merchant",
+      "dedupe_by": "merchant",
+      "once_per_customer": false,
+      "action": "Click 'Unlock offer' in the email or Capital One Shopping app, then buy within 24 hours in that same browser. No other cashback site, ad blocker off. Spend minimum = one order after discounts, before tax and shipping. Rewards come as gift cards.",
+      "sources": [
+        {
+          "type": "email",
+          "thread_id": "example-c1shopping-thread-06",
+          "received": "2026-12-20"
+        }
+      ]
+    },
+    {
+      "issuer": "Capital One Shopping",
+      "card": "capital_one_shopping",
+      "merchant": "Samsung",
+      "offer": "Spend $350, get $200 in Rewards",
+      "kind": "deal",
+      "value_type": "fixed_reward",
+      "value": 200,
+      "max_reward_usd": 200,
+      "min_spend_usd": 350,
+      "expires": null,
+      "activation_required": true,
+      "category": "electronics",
+      "scope": "merchant",
+      "dedupe_by": "merchant",
+      "once_per_customer": true,
+      "action": "Click 'Unlock offer' in the email or Capital One Shopping app, then buy within 24 hours in that same browser. No other cashback site, ad blocker off. Spend minimum = one order after discounts, before tax and shipping. Rewards come as gift cards.",
+      "sources": [
+        {
+          "type": "email",
+          "thread_id": "example-c1shopping-thread-07",
+          "received": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "issuer": "Capital One Shopping",
+      "card": "capital_one_shopping",
+      "merchant": "Apollo",
+      "offer": "Earn up to 93.5% in Rewards on sales-software plans",
+      "kind": "ignore",
+      "value_type": "none",
+      "value": null,
+      "max_reward_usd": null,
+      "min_spend_usd": null,
+      "expires": null,
+      "activation_required": true,
+      "category": "none",
+      "scope": "merchant",
+      "dedupe_by": "merchant",
+      "once_per_customer": false,
+      "action": "none (business software)",
+      "sources": [
+        {
+          "type": "email",
+          "thread_id": "example-c1shopping-thread-08",
+          "received": "2026-12-19"
+        }
+      ]
+    }
+  ]
+}
