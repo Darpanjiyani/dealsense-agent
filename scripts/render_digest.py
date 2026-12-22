@@ -182,15 +182,20 @@ def build(plan: dict, m: dict, settings: dict, stats: dict, test: bool) -> tuple
     best_id = best and best.get("id")
     min_score = float(dg.get("min_score", 2))
     pool = [d for d in plan["new"] if d.get("id") != best_id and d["kind"] in ("deal", "perk")]
-    caps = dg.get("max_per_source", {})  # e.g. Capital One Shopping sends ~5 offers a day: show the best 3
-    new_rest, per_src = [], {}
-    for d in (x for x in pool if x["score"] >= min_score):
-        n = per_src.get(d["issuer"], 0)
-        if n < caps.get(d["issuer"], 99) and len(new_rest) < dg["max_top_deals"]:
-            new_rest.append(d)
-            per_src[d["issuer"]] = n + 1
-    hidden = len(pool) - len(new_rest)
     expiring = [d for d in plan["expiring"] if d.get("id") != best_id]
+    # Cap busy sources across the WHOLE email (best pick + expiring + new), keeping each source's top scorers.
+    caps = dg.get("max_per_source", {})  # e.g. Capital One Shopping sends ~5 offers a day: show the best 3
+    allowed, capped_out = set(), 0
+    for src, cap in caps.items():
+        cands = {d.get("id"): d for d in ([best] if best else []) + expiring + pool if d["issuer"] == src}
+        ranked = sorted(cands.values(), key=lambda d: (d.get("id") != best_id, -d["score"]))  # best pick keeps its slot
+        allowed |= {d.get("id") for d in ranked[:cap]}
+        capped_out += max(0, len(ranked) - cap)
+    ok = lambda d: d["issuer"] not in caps or d.get("id") in allowed  # noqa: E731
+    expiring = [d for d in expiring if ok(d)]
+    shown_pool = [d for d in pool if ok(d)]
+    new_rest = [d for d in shown_pool if d["score"] >= min_score][: dg["max_top_deals"]]
+    hidden = len(shown_pool) - len(new_rest) + capped_out
 
     # to-dos: time-based reminders first, then deal activations (short form)
     todos = [e(x["text"]) for x in m["reminders"] if x["type"] == "activate"]

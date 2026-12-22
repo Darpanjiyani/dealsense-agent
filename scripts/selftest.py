@@ -114,8 +114,9 @@ check("store offer that grows ($25 -> $50) is re-announced as a better offer", l
 p3 = plan(copy.deepcopy(cx), d22 + dt.timedelta(days=1), prefs, st)
 check("same better offer is not repeated next day", not [d for d in p3["new"] if d["merchant"] == "Tommy Hilfiger"])
 _, _, txt = build_digest(pc, matrix(d22), settings, {"emails": 8, "web": 0}, False)
-more = txt.split("MORE NEW DEALS")[1].split("\n\n")[0] if "MORE NEW DEALS" in txt else ""
-check("at most 3 Capital One Shopping offers listed a day", more.count("Capital One Shopping") <= 3)
+body = txt.split("WHICH CARD TO USE")[0]
+check("at most 3 Capital One Shopping offers in the whole email (best + expiring + new)",
+      body.count("Capital One Shopping ·") <= 3)
 
 print("SELFTEST", "FAILED: " + ", ".join(fail) if fail else "OK")
 sys.exit(1 if fail else 0)
